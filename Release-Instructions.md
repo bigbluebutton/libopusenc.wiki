@@ -41,5 +41,5 @@ The tool will prompt you to confirm the upstream package version before it conti
 At this point, you should make all the required packaging updates in the `debian/` directory, such as changes to dependencies. You can do a test build by running:
 
 ```sh
-gbp buildpackage --git-dist xenial --git-pbuilder
+gbp buildpackage --git-dist=xenial --git-pbuilder
 ```
