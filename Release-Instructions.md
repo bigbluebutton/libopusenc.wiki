@@ -26,4 +26,20 @@ And then you can clone this git repository. Use the `gbp` wrapper to do this, so
 gbp clone git@github.com:bigbluebutton/libopusenc.git
 ```
 
+# Importing a new upstream package version
 
+From the [Opus downloads page](https://opus-codec.org/downloads/) download the latest source archive for libopusenc. Save the archive in the parent directory of the git repository checkout.
+
+Change into the git repo, and ensure you are on the `master` branch. Then you can import the source archive:
+
+```sh
+gbp import-orig ../libopusenc-X.Y.Z.tar.gz
+```
+
+The tool will prompt you to confirm the upstream package version before it continues. It will commit the updates to the `upstream` branch, add a tag for the upstream source revision, and then merge the result into the master branch.
+
+At this point, you should make all the required packaging updates in the `debian/` directory, such as changes to dependencies. You can do a test build by running:
+
+```sh
+gbp buildpackage --git-dist xenial --git-pbuilder
+```
