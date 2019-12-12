@@ -38,7 +38,9 @@ gbp import-orig ../libopusenc-X.Y.Z.tar.gz
 
 The tool will prompt you to confirm the upstream package version before it continues. It will commit the updates to the `upstream` branch, add a tag for the upstream source revision, and then merge the result into the master branch.
 
-At this point, you should make all the required packaging updates in the `debian/` directory, such as changes to dependencies. You can do a test build by running:
+At this point, you should update the version number before making all the required packaging updates in the `debian/` directory, such as changes to dependencies.
+
+You can do a test build by running:
 
 ```sh
 gbp buildpackage --git-dist=xenial --git-pbuilder
